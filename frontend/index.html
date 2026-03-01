@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система учёта поставок напитков в кафе</title>
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <h1>Вход в систему</h1>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Логин" required>
+                <input type="password" id="password" placeholder="Пароль" required>
+                <button type="submit">Войти</button>
+            </form>
+            <div class="users-hint">
+                <p>Тестовые пользователи:</p>
+                <ul>
+                    <li>admin / admin - Администратор</li>
+                    <li>manager / manager - Менеджер</li>
+                    <li>viewer / viewer - Наблюдатель</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-screen" class="screen">
+        <header>
+            <h1>Система учёта поставок</h1>
+            <div class="user-info">
+                <button id="backup-btn" class="backup-btn">Резервная копия</button>
+                <span id="current-user"></span>
+                <button id="logout-btn">Выход</button>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" data-tab="dashboard">Дашборд</button>
+            <button class="tab" data-tab="cafes">Кафе</button>
+            <button class="tab" data-tab="products">Товары</button>
+            <button class="tab" data-tab="deliveries">Поставки</button>
+            <button class="tab" data-tab="inventory">Остатки</button>
+            <button class="tab" data-tab="audit">Аудит</button>
+        </nav>
+
+        <main>
+            <div id="dashboard" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Кафе</h3>
+                        <p class="stat-value" id="stat-cafes">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Товары</h3>
+                        <p class="stat-value" id="stat-products">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Поставки</h3>
+                        <p class="stat-value" id="stat-deliveries">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Выручка</h3>
+                        <p class="stat-value" id="stat-revenue">0 ₽</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cafes" class="tab-content">
+                <h2>Кафе</h2>
+                <div class="table-container">
+                    <table id="cafes-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Адрес</th>
+                                <th>Вместимость</th>
+                                <th>Менеджер</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="products" class="tab-content">
+                <h2>Товары</h2>
+                <div class="table-container">
+                    <table id="products-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Категория</th>
+                                <th>Цена</th>
+                                <th>Поставщик</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="deliveries" class="tab-content">
+                <h2>Поставки</h2>
+                <div class="table-container">
+                    <table id="deliveries-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Кафе</th>
+                                <th>Дата</th>
+                                <th>Статус</th>
+                                <th>Позиций</th>
+                                <th>Сумма</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="inventory" class="tab-content">
+                <h2>Остатки на складах</h2>
+                <div class="table-container">
+                    <table id="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Кафе</th>
+                                <th>Товар</th>
+                                <th>Категория</th>
+                                <th>Количество</th>
+                                <th>Обновлено</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="audit" class="tab-content">
+                <h2>Журнал аудита</h2>
+                <div class="table-container">
+                    <table id="audit-table">
+                        <thead>
+                            <tr>
+                                <th>Дата</th>
+                                <th>Пользователь</th>
+                                <th>Операция</th>
+                                <th>Таблица</th>
+                                <th>ID записи</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js?v=3"></script>
+</body>
+</html>
